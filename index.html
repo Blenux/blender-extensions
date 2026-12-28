@@ -3,341 +3,201 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blender Extensions</title>
-<link rel="stylesheet" href="https://blenux.github.io/css/layout.css">
-<link rel="stylesheet" href="https://blenux.github.io/css/style.css">
-<link rel="stylesheet" href="https://blenux.github.io/css/i3a.css">
-<style>
-/* BLX - Extension listing table styles + guide section */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    border: 2px solid var(--border);
-    background-color: var(--window-bg);
-}
-
-thead th {
-    background-color: var(--focused);
-    color: var(--fg);
-    border-bottom: 2px solid var(--accent);
-    text-align: left;
-    padding: var(--gap);
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-tbody td {
-    padding: var(--gap);
-    border-top: 1px solid var(--border);
-    font-size: 14px;
-}
-
-tbody tr {
-    background-color: var(--unfocused);
-}
-
-tbody tr:hover {
-    background-color: var(--focused);
-}
-
-tbody tr:first-child td {
-    border-top: none;
-}
-
-#guide {
-    margin-top: 2rem;
-    padding: var(--gap);
-    border: 2px solid var(--border);
-    border-radius: 4px;
-    background-color: var(--window-bg);
-}
-
-#guide h2 {
-    margin-top: 0;
-    margin-bottom: 0.5rem;
-    color: var(--accent);
-}
-
-.guide-intro {
-    color: var(--muted);
-    margin-bottom: 1.5rem;
-}
-
-.guide-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-@media (max-width: 700px) {
-    .guide-cards {
-        grid-template-columns: 1fr;
-    }
-}
-
-.guide-card {
-    padding: 1rem;
-    border: 2px solid var(--border);
-    border-radius: 4px;
-    background-color: var(--window-bg);
-}
-
-.guide-card-header {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 0.75rem;
-}
-
-.guide-card-header h3 {
-    margin: 0;
-    padding: 0;
-    color: var(--fg);
-}
-
-.guide-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background-color: var(--accent);
-    color: var(--bg);
-    font-weight: bold;
-    font-size: 14px;
-    flex-shrink: 0;
-}
-
-.guide-steps {
-    padding-left: 1.2rem;
-    margin: 0.5rem 0 1rem 0;
-    line-height: 1.7;
-}
-
-.guide-steps li {
-    margin-bottom: 0.3rem;
-}
-
-.repo-drag-link {
-    display: inline-block;
-    padding: 0.6rem 1rem;
-    background-color: var(--unfocused);
-    border: 2px solid var(--border);
-    border-radius: 4px;
-    text-decoration: none;
-    color: var(--accent);
-    font-family: monospace;
-    font-size: 14px;
-    cursor: grab;
-    word-break: break-all;
-}
-
-.repo-drag-link:hover {
-    background-color: var(--focused);
-    border-color: var(--accent);
-    color: var(--fg);
-}
-
-.url-copy-box {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 0.75rem;
-}
-
-.url-copy-box input {
-    flex: 1;
-    min-width: 0;
-    padding: 0.5rem;
-    background-color: var(--window-bg);
-    border: 2px solid var(--border);
-    border-radius: 4px;
-    color: var(--fg);
-    font-family: monospace;
-    font-size: 14px;
-}
-
-.url-copy-box input:focus {
-    border-color: var(--accent);
-    outline: none;
-}
-
-.url-copy-box button {
-    padding: 0.5rem 1rem;
-    background-color: var(--focused);
-    color: var(--fg);
-    border: 2px solid var(--accent);
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.url-copy-box button:hover {
-    background-color: var(--accent);
-    color: var(--bg);
-}
-
-.guide-video {
-    margin-top: 1rem;
-}
-
-.guide-video video {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: contain;
-    border: 2px solid var(--border);
-    border-radius: 4px;
-    background-color: var(--bg);
-    display: block;
-}
-</style>
+<meta name="description" content="Blenux's Blender extension repository — add it to Blender to install the BeamNG Collada importer/exporter.">
+<title>Blenux - Blender Extensions</title>
+<script src="https://blenux.github.io/js/theme-toggle.js"></script>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-<h1>Blender Extension Listing</h1>
-<a href="https://blenux.github.io/">&larr; blenux.github.io</a>
-</header>
+<header>Blenux</header>
+
+<nav id="site-nav"></nav>
+<script src="https://blenux.github.io/js/nav.js"></script>
+
 <main>
-<p>Add-on</p>
-<hr>
-<table>
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Name</th>
-      <th>Description</th>
-      <th>Website</th>
-      <th>Blender Versions</th>
-      <th>Python Versions</th>
-      <th>Platforms</th>
-      <th>Size</th>
-    </tr>
-  </thead>
-  <tbody id="ext-table-body"></tbody>
-</table>
+    <h1>Blender Extensions</h1>
+    <p class="page-intro">Community extension repository for Blender 5.0.1+. Add it to Blender using <a href="#guide">one of the methods below</a>, then install extensions straight from Preferences.</p>
 
-<section id="guide">
-<h2>How to Add This Repository</h2>
-<p class="guide-intro">Add this extension repository to Blender using either of the methods below.</p>
+    <div id="ext-list"><p>Loading extensions...</p></div>
 
-<div class="guide-cards">
-  <div class="guide-card">
-    <div class="guide-card-header">
-      <span class="guide-badge">1</span>
-      <h3>Add Repository URL</h3>
-    </div>
-    <ol class="guide-steps">
-      <li>Open <strong>Edit &rarr; Preferences &rarr; Extensions</strong></li>
-      <li>Click the <strong>+</strong> button to add a new repository</li>
-      <li>Paste the URL below into <strong>Repository URL</strong></li>
-      <li>Click <strong>Confirm</strong> — extensions will appear in the list</li>
-    </ol>
-    <div class="url-copy-box">
-      <input type="text" readonly value="https://blenux.github.io/blender-extensions/index.json" id="repo-url" onclick="this.select()">
-      <button onclick="navigator.clipboard.writeText(document.getElementById('repo-url').value); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
-    </div>
-    <div class="guide-video">
-      <video controls>
-        <source src="add_repo.webm" type="video/webm">
-        Your browser does not support the video tag.
-      </video>
-    </div>
-  </div>
+    <section id="guide">
+        <h2>How to Add This Repository</h2>
+        <p class="guide-intro">Add this extension repository to Blender using either of the methods below.</p>
 
-  <div class="guide-card">
-    <div class="guide-card-header">
-      <span class="guide-badge">2</span>
-      <h3>Drag &amp; Drop Extension</h3>
-    </div>
-    <p>Drag and drop an extension's <strong>.zip</strong> link from the table above directly onto the Blender window. This will add the repository so the extension is available to install.</p>
-    <div id="ext-drag-links"></div>
-    <div class="guide-video">
-      <video controls>
-        <source src="drag_drop_ext.webm" type="video/webm">
-        Your browser does not support the video tag.
-      </video>
-    </div>
-  </div>
-</div>
-</section>
+        <div class="guide-cards">
+            <div class="guide-card">
+                <div class="guide-card-header">
+                    <span class="guide-badge">1</span>
+                    <h3>Add Repository URL</h3>
+                </div>
+                <ol class="guide-steps">
+                    <li>Open <strong>Edit &rarr; Preferences &rarr; Extensions</strong></li>
+                    <li>Click the <strong>+</strong> button to add a new repository</li>
+                    <li>Paste the URL below into <strong>Repository URL</strong></li>
+                    <li>Click <strong>Confirm</strong> — extensions will appear in the list</li>
+                </ol>
+                <div class="url-copy-box">
+                    <input type="text" readonly value="https://blenux.github.io/blender-extensions/index.json" id="repo-url" onclick="this.select()">
+                    <button onclick="navigator.clipboard.writeText(document.getElementById('repo-url').value); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
+                </div>
+                <div class="guide-video">
+                    <video controls preload="none">
+                        <source src="add_repo.webm" type="video/webm">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
 
+            <div class="guide-card">
+                <div class="guide-card-header">
+                    <span class="guide-badge">2</span>
+                    <h3>Drag &amp; Drop Extension</h3>
+                </div>
+                <p>Drag an extension's <strong>.zip</strong> link from its card above directly onto the Blender window. This adds the repository so the extension can be installed.</p>
+                <div class="guide-video">
+                    <video controls preload="none">
+                        <source src="drag_drop_ext.webm" type="video/webm">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 
 <footer>
-Built 2026-08-08, 22:56
+    &copy; 2026, All Rights Reserved
 </footer>
 
-<!-- BLX - Dynamically populate extension table and drag-and-drop links from index.json -->
 <script>
 function formatSize(bytes) {
-  if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + 'MB';
-  if (bytes >= 1024) return (bytes / 1024).toFixed(1) + 'KB';
-  return bytes + 'B';
+    if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + 'MB';
+    if (bytes >= 1024) return (bytes / 1024).toFixed(1) + 'KB';
+    return bytes + 'B';
 }
 
 function buildZipUrl(ext) {
-  const params = new URLSearchParams({
-    repository: './index.json',
-    blender_version_min: ext.blender_version_min,
-    platforms: (ext.platforms || []).join(','),
-    python_versions: (ext.python_versions || []).join(',')
-  });
-  return ext.archive_url + '?' + params.toString();
+    const params = new URLSearchParams({
+        repository: './index.json',
+        blender_version_min: ext.blender_version_min,
+        platforms: (ext.platforms || []).join(','),
+        python_versions: (ext.python_versions || []).join(',')
+    });
+    return ext.archive_url + '?' + params.toString();
 }
 
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
+function compareVersions(a, b) {
+    const pa = a.split('.').map(Number);
+    const pb = b.split('.').map(Number);
+    for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+        const d = (pa[i] || 0) - (pb[i] || 0);
+        if (d !== 0) return d;
+    }
+    return 0;
+}
+
+function groupById(data) {
+    const groups = new Map();
+    data.forEach(ext => {
+        if (!groups.has(ext.id)) groups.set(ext.id, []);
+        groups.get(ext.id).push(ext);
+    });
+    groups.forEach(list => list.sort((a, b) => compareVersions(b.version, a.version)));
+    return [...groups.values()];
+}
+
+function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+}
+
+function renderExtension(versions) {
+    const ext = versions[0];
+    const card = el('article', 'ext-card');
+
+    const icon = el('img', 'ext-icon');
+    icon.src = 'icons/' + ext.id + '.png';
+    icon.alt = '';
+    icon.onerror = () => icon.remove();
+    card.appendChild(icon);
+
+    const body = el('div', 'ext-body');
+    card.appendChild(body);
+
+    const head = el('div', 'ext-head');
+    head.appendChild(el('h3', null, ext.name));
+    head.appendChild(el('span', 'ext-version', 'v' + ext.version));
+    head.appendChild(el('span', 'ext-latest', 'latest'));
+    body.appendChild(head);
+
+    body.appendChild(el('p', 'ext-tagline', ext.tagline || ''));
+
+    const meta = [
+        ext.maintainer,
+        'Blender ' + ext.blender_version_min + '+',
+        formatSize(ext.archive_size),
+        (ext.license || []).map(l => l.replace('SPDX:', '')).join(', ')
+    ].filter(Boolean);
+    body.appendChild(el('p', 'ext-meta', meta.join('  ·  ')));
+
+    if (ext.tags && ext.tags.length) {
+        const tags = el('p', 'ext-tags');
+        ext.tags.forEach(t => tags.appendChild(el('span', 'tag', t)));
+        body.appendChild(tags);
+    }
+
+    if (ext.permissions) {
+        const notes = Object.entries(ext.permissions).map(([k, v]) => k + ': ' + v);
+        body.appendChild(el('p', 'ext-perms', 'Permissions — ' + notes.join('; ')));
+    }
+
+    const actions = el('p', 'ext-actions');
+    const dl = el('a', 'repo-drag-link', 'Download ' + ext.archive_url.split('/').pop());
+    dl.href = buildZipUrl(ext);
+    actions.appendChild(dl);
+    if (ext.website && ext.website !== '~') {
+        const site = el('a', 'ext-link', 'GitHub');
+        site.href = ext.website;
+        actions.appendChild(site);
+        const rel = el('a', 'ext-link', 'Releases');
+        rel.href = ext.website.replace(/\/$/, '') + '/releases';
+        actions.appendChild(rel);
+    }
+    body.appendChild(actions);
+
+    if (versions.length > 1) {
+        const details = el('details', 'ext-versions');
+        details.appendChild(el('summary', null, 'All versions (' + versions.length + ')'));
+        const list = el('ul');
+        versions.forEach(v => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = buildZipUrl(v);
+            a.textContent = 'v' + v.version;
+            li.appendChild(a);
+            li.appendChild(el('span', 'ext-meta', ' — ' + formatSize(v.archive_size)));
+            list.appendChild(li);
+        });
+        details.appendChild(list);
+        body.appendChild(details);
+    }
+
+    return card;
 }
 
 fetch('./index.json')
-  .then(res => res.json())
-  .then(data => {
-    const tbody = document.getElementById('ext-table-body');
-    const dragLinks = document.getElementById('ext-drag-links');
-
-    data.data.forEach(ext => {
-      const zipUrl = buildZipUrl(ext);
-      const extId = ext.id + '-' + ext.version;
-      const websiteCell = ext.website && ext.website !== '~'
-        ? '<a href="' + escapeHtml(ext.website) + '">GitHub</a>'
-        : '~';
-      const blenderVer = ext.blender_version_min + ' - ~';
-      const pyVer = ext.python_versions ? ext.python_versions.join(', ') : 'all';
-      const platforms = ext.platforms ? ext.platforms.join(', ') : 'all';
-      const size = formatSize(ext.archive_size);
-
-      const tr = document.createElement('tr');
-      tr.innerHTML =
-        '<td><tt><a href="' + escapeHtml(zipUrl) + '">' + escapeHtml(extId) + '</a></tt></td>' +
-        '<td>' + escapeHtml(ext.name) + '</td>' +
-        '<td>' + escapeHtml(ext.tagline) + '</td>' +
-        '<td>' + websiteCell + '</td>' +
-        '<td>' + escapeHtml(blenderVer) + '</td>' +
-        '<td>' + escapeHtml(pyVer) + '</td>' +
-        '<td>' + escapeHtml(platforms) + '</td>' +
-        '<td>' + escapeHtml(size) + '</td>';
-      tbody.appendChild(tr);
-
-      const fileName = ext.archive_url.split('/').pop();
-      const a = document.createElement('a');
-      a.href = zipUrl;
-      a.className = 'repo-drag-link';
-      a.textContent = '\uD83D\uDCE6 ' + fileName;
-      a.style.display = 'block';
-      a.style.marginTop = '0.5rem';
-      dragLinks.appendChild(a);
+    .then(res => res.json())
+    .then(data => {
+        const list = document.getElementById('ext-list');
+        list.innerHTML = '';
+        groupById(data.data).forEach(versions => list.appendChild(renderExtension(versions)));
+    })
+    .catch(err => {
+        document.getElementById('ext-list').innerHTML =
+            '<p>Failed to load extensions: ' + err.message + '</p>';
     });
-  })
-  .catch(err => {
-    document.getElementById('ext-table-body').innerHTML =
-      '<tr><td colspan="8">Failed to load extensions: ' + escapeHtml(err.message) + '</td></tr>';
-  });
 </script>
 </body>
 </html>

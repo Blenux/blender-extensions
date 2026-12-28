@@ -1,39 +1,270 @@
-/* BLX - Extension listing table styles only */
-/* layout.css, style.css, and i3a.css are loaded remotely from blenux.github.io */
-/* This file only adds table styling that the website CSS files don't cover */
+/* BLX - Extension listing page styles */
+/* layout.css + theme css are injected by blenux.github.io/js/theme-toggle.js */
 
-table {
-    width: 100%;
-    border-collapse: collapse;
+.page-intro {
+    color: var(--muted);
+    margin: 0 0 var(--gap) 0;
+}
+
+/* Extension cards */
+
+.ext-card {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: var(--gap);
     border: 2px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
     background-color: var(--window-bg);
 }
 
-thead th {
+.ext-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    align-self: flex-start;
+}
+
+.ext-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.ext-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.ext-head h3 {
+    padding: 0;
+    margin: 0;
+}
+
+.ext-version {
+    font-weight: bold;
+    color: var(--fg);
+}
+
+.ext-latest {
+    padding: 1px 8px;
+    border-radius: 10px;
+    background-color: var(--accent);
+    color: var(--bg);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.ext-tagline {
+    margin: 4px 0;
+}
+
+.ext-meta {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 4px 0;
+}
+
+.ext-tags {
+    margin: 4px 0;
+}
+
+.ext-perms {
+    color: var(--muted);
+    font-size: 12px;
+    font-style: italic;
+    margin: 4px 0;
+}
+
+.ext-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0 0;
+}
+
+.ext-link {
+    padding: 0.5rem 0.9rem;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    color: var(--accent);
+}
+
+.ext-link:hover {
+    border-color: var(--accent);
     background-color: var(--focused);
     color: var(--fg);
-    border-bottom: 2px solid var(--accent);
-    text-align: left;
-    padding: var(--gap);
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 
-tbody td {
-    padding: var(--gap);
-    border-top: 1px solid var(--border);
-    font-size: 14px;
+.ext-versions {
+    margin-top: 8px;
+    font-size: 13px;
 }
 
-tbody tr {
+.ext-versions summary {
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.ext-versions ul {
+    margin: 4px 0 0;
+    padding-left: 20px;
+}
+
+.repo-drag-link {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
     background-color: var(--unfocused);
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--accent);
+    font-family: var(--body-font);
+    font-size: 13px;
+    cursor: grab;
+    word-break: break-all;
 }
 
-tbody tr:hover {
+.repo-drag-link:hover {
     background-color: var(--focused);
+    border-color: var(--accent);
+    color: var(--fg);
 }
 
-tbody tr:first-child td {
-    border-top: none;
+/* Guide section */
+
+#guide {
+    margin-top: 1.5rem;
+    padding: var(--gap);
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    background-color: var(--window-bg);
+}
+
+#guide h2 {
+    padding: 0;
+    margin-top: 0;
+}
+
+.guide-intro {
+    color: var(--muted);
+    margin-bottom: 1rem;
+}
+
+.guide-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+}
+
+.guide-card {
+    padding: 12px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    background-color: var(--bg);
+}
+
+.guide-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+}
+
+.guide-card-header h3 {
+    margin: 0;
+    padding: 0;
+}
+
+.guide-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: var(--bg);
+    font-weight: bold;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.guide-steps {
+    padding-left: 1.2rem;
+    margin: 0.5rem 0 0.75rem;
+    line-height: 1.7;
+}
+
+.url-copy-box {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.url-copy-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem;
+    background-color: var(--window-bg);
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    color: var(--fg);
+    font-family: var(--body-font);
+    font-size: 13px;
+}
+
+.url-copy-box input:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+.url-copy-box button {
+    padding: 0.5rem 1rem;
+    background-color: var(--focused);
+    color: var(--fg);
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--body-font);
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.url-copy-box button:hover {
+    background-color: var(--accent);
+    color: var(--bg);
+}
+
+.guide-video {
+    margin-top: 1rem;
+}
+
+.guide-video video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    background-color: var(--bg);
+    display: block;
+}
+
+@media (max-width: 700px) {
+    .guide-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .ext-icon {
+        width: 40px;
+        height: 40px;
+    }
 }
