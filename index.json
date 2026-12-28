@@ -26,6 +26,30 @@
       "archive_url": "./io_beamng_dae_v2.1.0.zip",
       "archive_size": 154050,
       "archive_hash": "sha256:7872b24f08a06efca58b8647a3e1f4eee7a1544eb02ed9ba179263b9ec8b23d2"
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "io_beamng_dae",
+      "name": "BeamNG Collada Importer/Exporter",
+      "tagline": "Import and export .dae and .cdae mesh files plus full materials pipeline",
+      "version": "2.1.1",
+      "type": "add-on",
+      "maintainer": "Blenux",
+      "license": [
+        "SPDX:GPL-3.0-or-later"
+      ],
+      "blender_version_min": "5.0.1",
+      "website": "https://github.com/Blenux/io_beamng_dae",
+      "permissions": {
+        "files": "Read BeamNG.drive game content (vehicle zips, materials.json, textures) to resolve materials and meshes"
+      },
+      "tags": [
+        "Import-Export",
+        "Mesh"
+      ],
+      "archive_url": "./io_beamng_dae_v2.1.1.zip",
+      "archive_size": 179020,
+      "archive_hash": "sha256:48a14c2634dd53a76bd96c2fdd9bd8e107b82e297f90dac1d2689ddd7d022852"
     }
   ]
 }
